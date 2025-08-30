@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Employee Management System</h1>
+
+  <!-- Add Employee Form -->
+  <section id="employee-form">
+    <h2>Add / Update Employee</h2>
+    <input type="number" id="empId" placeholder="Employee ID">
+    <input type="text" id="empName" placeholder="Name">
+    <input type="text" id="empPosition" placeholder="Position">
+    <input type="number" id="empSalary" placeholder="Salary">
+    <input type="text" id="empDepartment" placeholder="Department">
+    <select id="empAvailability">
+      <option value="true">Available</option>
+      <option value="false">Not Available</option>
+    </select>
+    <button onclick="addEmployee()">Add Employee</button>
+    <button onclick="updateEmployee()">Update Employee</button>
+  </section>
+
+  <!-- Search -->
+  <section>
+    <h2>Search Employee</h2>
+    <input type="text" id="searchInput" placeholder="Search by name" onkeyup="searchEmployee()">
+  </section>
+
+  <!-- Employee Table -->
+  <section>
+    <h2>Employee List</h2>
+    <table id="employeeTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Position</th>
+          <th>Salary</th>
+          <th>Department</th>
+          <th>Availability</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Reports -->
+  <section id="reports">
+    <h2>Reports</h2>
+    <button onclick="calculateTotalSalary()">Total Salary of Available Employees</button>
+    <p id="totalSalary"></p>
+
+    <button onclick="generateDepartmentReport()">Generate Department Report</button>
+    <ul id="departmentReport"></ul>
+
+    <button onclick="sortBySalary(true)">Sort by Salary (Asc)</button>
+    <button onclick="sortBySalary(false)">Sort by Salary (Desc)</button>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>
